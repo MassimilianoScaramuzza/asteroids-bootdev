@@ -1,6 +1,8 @@
 import pygame
 from constants import *
 from player import Player
+from asteroid import Asteroid
+from asteroidField import AsteroidField
 
 
 def main():
@@ -13,10 +15,16 @@ def main():
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
-
-    # dynamically adds a class variable
     Player.containers = (updatable, drawable)
 
+    asteroids = pygame.sprite.Group()
+    asteroidField = pygame.sprite.Group()
+    Asteroid.containers = (updatable, drawable, asteroids)
+    AsteroidField.containers = (updatable)
+
+    # dynamically adds a class variable
+
+    asteroid_field = AsteroidField()
     player = Player(x=SCREEN_WIDTH//2, y=SCREEN_HEIGHT//2)
 
     while True:
