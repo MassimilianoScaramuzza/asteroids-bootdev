@@ -4,9 +4,11 @@ from player import Player
 
 
 def main():
+    # init local constants
+    dt = 0
+
     pygame.init()
     clock = pygame.time.Clock()
-    dt = 0
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
     player = Player(x=SCREEN_WIDTH//2, y=SCREEN_HEIGHT//2)
 
@@ -15,14 +17,17 @@ def main():
             if event.type == pygame.QUIT:
                 return
 
-        # initialize screen
         pygame.Surface.fill(screen, color=(0, 0, 0))
+        # processes both how often input is detected and
+        # magnitude of input
+        dt = clock.tick(60) / 1000
+        # initialize screen
 
+        player.update(dt)
         player.draw(screen)
 
         # refresh screen
         pygame.display.flip()
-        dt = clock.tick(60)
 
 
 if __name__ == "__main__":
