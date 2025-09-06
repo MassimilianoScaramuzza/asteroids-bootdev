@@ -10,6 +10,13 @@ def main():
     pygame.init()
     clock = pygame.time.Clock()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
+
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    # dynamically adds a class variable
+    Player.containers = (updatable, drawable)
+
     player = Player(x=SCREEN_WIDTH//2, y=SCREEN_HEIGHT//2)
 
     while True:
@@ -21,10 +28,11 @@ def main():
         # processes both how often input is detected and
         # magnitude of input
         dt = clock.tick(60) / 1000
-        # initialize screen
 
-        player.update(dt)
-        player.draw(screen)
+        for updatable_element in updatable:
+            updatable_element.update(dt)
+        for drawable_element in drawable:
+            drawable_element.draw(screen)
 
         # refresh screen
         pygame.display.flip()
