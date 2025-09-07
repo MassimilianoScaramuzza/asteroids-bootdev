@@ -21,9 +21,10 @@ def main():
 
     asteroids = pygame.sprite.Group()
     asteroidField = pygame.sprite.Group()
+    projectiles = pygame.sprite.Group()
     Asteroid.containers = (updatable, drawable, asteroids)
     AsteroidField.containers = (updatable)
-    Shot.containers = (updatable, drawable)
+    Shot.containers = (updatable, drawable, projectiles)
 
     # dynamically adds a class variable
 
@@ -49,6 +50,10 @@ def main():
             if asteroid.collision_check(player):
                 print('Game Over!')
                 sys.exit()
+            for projectile in projectiles:
+                if asteroid.collision_check(projectile):
+                    asteroid.kill()
+                    projectile.kill()
 
         # refresh screen
         pygame.display.flip()
