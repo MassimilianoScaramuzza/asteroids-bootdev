@@ -52,7 +52,7 @@ def main():
                 sys.exit()
             for projectile in projectiles:
                 if asteroid.collision_check(projectile):
-                    asteroid.kill()
+                    asteroid.split()
                     projectile.kill()
 
         # refresh screen
